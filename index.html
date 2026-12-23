@@ -6,59 +6,82 @@
 <title>GREDXITERR · Roblox Script Developer</title>
 <meta name="description" content="GREDXITERR, developer skrip Roblox (Luau) untuk game buatan sendiri di Roblox Studio.">
 <style>
-:root{--bg:#F5F7F6;--card:#fff;--line:#DCE4E0;--text:#14201B;--muted:#5C6B64;--a:#0E9F5C;--b:#2F6BFF;--on:#fff;--glow:rgba(14,159,92,.16);--mono:ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A0F0D;--card:#111A16;--line:#1F2D27;--text:#E8F3EE;--muted:#8CA399;--a:#3DDC84;--b:#6C9BFF;--on:#06130C;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0A0F0D;--card:#111A16;--line:#1F2D27;--text:#E8F3EE;--muted:#8CA399;--a:#3DDC84;--b:#6C9BFF;--on:#06130C;color-scheme:dark}
+:root{--bg:#f7f8fa;--card:#fff;--line:#e6e8ee;--text:#111318;--muted:#646b7a;--a:#4f46e5;--soft:#eef0ff;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0d11;--card:#15171d;--line:#262933;--text:#f1f2f6;--muted:#9aa1b1;--a:#8b85ff;--soft:#1d1e33;--on:#0c0d11;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c0d11;--card:#15171d;--line:#262933;--text:#f1f2f6;--muted:#9aa1b1;--a:#8b85ff;--soft:#1d1e33;--on:#0c0d11;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:1000px;margin:auto;padding:0 20px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit;text-decoration:none}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:18px 0}
-.logo{font:600 18px var(--mono)}.logo b,h1 b{color:var(--b)}
-nav{display:flex;gap:16px;color:var(--muted);font-size:14px;overflow-x:auto}
-nav a{padding:10px 0;white-space:nowrap}
-.hero,.g{display:grid;gap:14px}
-.hero{gap:32px;padding:36px 0;align-items:center}
-h1{font-size:clamp(38px,11.5vw,76px);line-height:1;letter-spacing:-.04em;margin:0}
-.ey,.tag{font:13px var(--mono);color:var(--a);margin:0}
-.lead,.sub,.card p{color:var(--muted)}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
-.btn.p{background:var(--a);color:var(--on);border-color:transparent}
-.code{background:#070C0A;color:#CFF5DF;border:1px solid var(--a);border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.7 var(--mono);min-width:0;margin:0}
-section{padding:32px 0}
-h2{font-size:clamp(26px,6vw,34px);margin:0 0 8px}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}
+.w{max-width:960px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em}.logo b{color:var(--a)}
+.tools{display:flex;gap:8px}
+.tools button{min-width:44px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-weight:600;cursor:pointer}
+.hero{text-align:center;padding:64px 0 48px}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--soft);color:var(--a);font-size:14px;font-weight:600;margin:0}
+h1{font-size:clamp(38px,11vw,80px);line-height:1.05;letter-spacing:-.045em;margin:18px 0 12px}
+.lead{color:var(--muted);font-size:18px;max-width:34ch;margin:auto}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.btn{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.p{background:var(--a);border-color:var(--a);color:var(--on)}
+.code{margin:40px auto 0;max-width:620px;text-align:left;background:#101218;color:#dfe3f0;border-radius:18px;padding:20px;overflow-x:auto;font:13px/1.75 ui-monospace,Menlo,monospace;box-shadow:0 24px 60px -30px rgba(30,30,90,.55)}
+section{padding:36px 0}
+h2{font-size:28px;letter-spacing:-.025em;margin:0 0 16px}
+.g{display:grid;gap:12px}
+@media (min-width:700px){.g{grid-template-columns:repeat(2,1fr)}.g.three{grid-template-columns:repeat(3,1fr)}}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-3px);border-color:var(--a)}
-.card h3{margin:6px 0;font-size:18px}.card p{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
-.chips li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:14px var(--mono)}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 0 96px}
-.dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px}
-.dock button{min-width:44px;height:44px;border:0;background:transparent;color:var(--text);font:600 14px var(--mono);cursor:pointer}
-@media (min-width:760px){.hero,.two{grid-template-columns:1fr 1fr}.four{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--muted)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--a);font-weight:700;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{padding:9px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:32px 0}
+.js .rv{opacity:0;translate:0 18px}.js .rv.in{opacity:1;translate:none;transition:opacity .6s,translate .6s,transform .2s,border-color .2s}
+body::before{content:"";position:fixed;width:620px;height:620px;right:-230px;top:-230px;background:radial-gradient(circle,var(--soft),transparent 65%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@keyframes drift{to{transform:translate(-140px,200px)}}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--a),#7aa2ff);transform-origin:left;transform:scaleX(0);z-index:20}
+h1{background:linear-gradient(100deg,var(--text) 20%,var(--a) 50%,var(--text) 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:600 17px ui-monospace,Menlo,monospace;color:var(--a);min-height:1.7em;margin:0 0 10px}
+.role::after{content:"▍";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero>:nth-child(2){animation:rise .8s .08s backwards,shine 6s linear infinite}
+.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
+@keyframes shine{to{background-position:-220% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.hero>.code{animation:rise .9s .45s backwards,float 7s 1.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.btn.p{position:relative;overflow:hidden}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.5s 1.5s infinite}
+@keyframes sweep{40%,100%{transform:translateX(120%)}}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:13px 0;font:14px ui-monospace,Menlo,monospace;color:var(--muted);white-space:nowrap}
+.marq div{display:inline-block;animation:run 26s linear infinite}
+.marq span::before{content:"✦ ";color:var(--a)}.marq span{margin-right:34px}
+@keyframes run{to{transform:translateX(-50%)}}
+.ico{transition:transform .3s}.card:hover .ico{transform:rotate(-8deg) scale(1.1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap" id="top">
-<header>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header><div class="w">
   <a class="logo" href="#top">GRED<b>X</b>ITERR</a>
-  <nav>
-    <a href="#tentang" data-en="About">Tentang</a><a href="#skill" data-en="Skills">Keahlian</a><a href="#karya" data-en="What I build">Yang saya buat</a><a href="#kontak" data-en="Contact">Kontak</a>
-  </nav>
-</header>
-<main>
+  <div class="tools">
+    <button id="lang" type="button" aria-label="Ganti bahasa">EN</button>
+    <button id="theme" type="button" aria-label="Ganti tema">◐</button>
+  </div>
+</div></header>
+<main class="w" id="top">
   <div class="hero">
-    <div>
-      <p class="ey" data-en="Hello, I’m">Halo, saya</p>
-      <h1>GRED<b>X</b>ITERR</h1>
-      <p class="lead" data-en="Roblox script developer. I build game systems with Luau in Roblox Studio.">Developer skrip Roblox. Saya membuat sistem game dengan Luau di Roblox Studio.</p>
-      <div class="btns">
-        <a class="btn p" href="https://wa.me/6283134125339" target="_blank" rel="noopener" data-en="Contact me">Hubungi saya</a>
-        <a class="btn" href="#karya" data-en="View work">Lihat karya</a>
-      </div>
+    <p class="pill" data-en="Roblox script developer">Developer skrip Roblox</p>
+    <h1>GRED<wbr>XITERR</h1>
+    <p class="role" id="role"></p>
+    <p class="lead" data-en="I build tidy game systems with Luau in Roblox Studio.">Saya membuat sistem game yang rapi dengan Luau di Roblox Studio.</p>
+    <div class="btns">
+      <a class="btn p" href="https://wa.me/6283134125339" target="_blank" rel="noopener" data-en="Contact me">Hubungi saya</a>
+      <a class="btn" href="https://www.tiktok.com/@gredxiterr" target="_blank" rel="noopener">TikTok</a>
     </div>
 <pre class="code">-- Leaderboard koin
 local Players = game:GetService("Players")
@@ -73,43 +96,30 @@ Players.PlayerAdded:Connect(function(player)
     coins.Parent = stats
 end)</pre>
   </div>
-
-  <section id="tentang">
-    <h2 data-en="About">Tentang</h2>
-    <p data-en="I write Roblox scripts for game creators: gameplay mechanics, interfaces, and data saving. Each script is kept tidy so it is easy to change later.">Saya menulis skrip Roblox untuk pembuat game: mekanik permainan, tampilan antarmuka, dan penyimpanan data. Setiap skrip dibuat rapi agar mudah diubah nanti.</p>
+  <div class="marq" aria-hidden="true"><div><span>Luau</span><span>Roblox Studio</span><span>RemoteEvent</span><span>DataStore</span><span>GUI</span><span>TweenService</span><span>Game systems</span><span>Mobile friendly</span><span>Luau</span><span>Roblox Studio</span><span>RemoteEvent</span><span>DataStore</span><span>GUI</span><span>TweenService</span><span>Game systems</span><span>Mobile friendly</span></div></div>
+  <section>
+    <h2 data-en="What I build">Yang saya buat</h2>
+    <div class="g">
+      <div class="card"><div class="ico">◆</div><h3 data-en="Game systems">Sistem game</h3><p data-en="Coins, shops, quests, and leaderboards.">Koin, toko, misi, dan leaderboard.</p></div>
+      <div class="card"><div class="ico">▣</div><h3 data-en="Game UI">UI game</h3><p data-en="Menus and buttons that fit phone screens.">Menu dan tombol yang pas di layar HP.</p></div>
+      <div class="card"><div class="ico">≡</div><h3 data-en="Data saving">Simpan data</h3><p data-en="Player progress stored with DataStore.">Progres pemain disimpan dengan DataStore.</p></div>
+      <div class="card"><div class="ico">✓</div><h3 data-en="Bug fixing">Perbaikan bug</h3><p data-en="Tracing script errors in your own game.">Menelusuri error skrip di game milikmu.</p></div>
+    </div>
   </section>
-
-  <section id="skill">
+  <section>
     <h2 data-en="Skills">Keahlian</h2>
     <ul class="chips"><li>Luau</li><li>Roblox Studio</li><li>RemoteEvent</li><li>DataStore</li><li>GUI</li><li>TweenService</li></ul>
   </section>
-
-  <section id="karya">
-    <h2 data-en="What I build">Yang saya buat</h2>
-    <div class="g four">
-      <div class="card"><p class="tag">01</p><h3 data-en="Game systems">Sistem game</h3><p data-en="Coins, shops, quests, and leaderboards.">Koin, toko, misi, dan leaderboard.</p></div>
-      <div class="card"><p class="tag">02</p><h3 data-en="Game UI">UI game</h3><p data-en="Menus and buttons that fit phone screens.">Menu dan tombol yang pas di layar HP.</p></div>
-      <div class="card"><p class="tag">03</p><h3 data-en="Data saving">Simpan data</h3><p data-en="Player progress stored with DataStore.">Progres pemain disimpan dengan DataStore.</p></div>
-      <div class="card"><p class="tag">04</p><h3 data-en="Bug fixing">Perbaikan bug</h3><p data-en="Tracing script errors in your own game.">Menelusuri error skrip di game milikmu.</p></div>
-    </div>
-  </section>
-
-  <section id="kontak">
-    <h2 data-en="Let’s talk">Ayo ngobrol</h2>
-    <p class="sub" data-en="Need a script for your Roblox game? Send a message on WhatsApp.">Butuh skrip untuk game Roblox-mu? Kirim pesan lewat WhatsApp.</p>
-    <div class="g two">
-      <a class="card" href="https://wa.me/6283134125339" target="_blank" rel="noopener"><p class="tag">WhatsApp</p><h3>+62 831-3412-5339</h3></a>
-      <a class="card" href="https://github.com/fakezmodz-xd" target="_blank" rel="noopener"><p class="tag">Code</p><h3>GitHub</h3></a>
+  <section>
+    <h2 data-en="Contact">Kontak</h2>
+    <div class="g three">
+      <a class="card" href="https://wa.me/6283134125339" target="_blank" rel="noopener"><h3>WhatsApp</h3><p>+62 831-3412-5339</p></a>
+      <a class="card" href="https://www.tiktok.com/@gredxiterr" target="_blank" rel="noopener"><h3>TikTok</h3><p>@gredxiterr</p></a>
+      <a class="card" href="https://github.com/fakezmodz-xd" target="_blank" rel="noopener"><h3>GitHub</h3><p>fakezmodz-xd</p></a>
     </div>
   </section>
 </main>
 <footer>© 2026 GREDXITERR</footer>
-</div>
-<div class="dock">
-  <button id="lang" type="button" aria-label="Ganti bahasa">EN</button>
-  <button id="theme" type="button" aria-label="Ganti tema">◐</button>
-  <button type="button" aria-label="Ke atas" onclick="scrollTo(0,0)">↑</button>
-</div>
 <script>
 var root = document.documentElement, en = false;
 document.getElementById('lang').onclick = function () {
@@ -125,6 +135,30 @@ document.getElementById('theme').onclick = function () {
   var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = dark ? 'light' : 'dark';
 };
+if ('IntersectionObserver' in window) {
+  root.classList.add('js');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  });
+  document.querySelectorAll('.card, .chips li').forEach(function (n) { n.classList.add('rv'); io.observe(n); });
+}
+
+addEventListener('scroll', function () {
+  var h = root.scrollHeight - innerHeight;
+  document.getElementById('prog').style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+}, { passive: true });
+var roles = [['Developer skrip Roblox', 'Roblox script developer'], ['Ngoding Luau', 'Coding in Luau'], ['Pembuat sistem game', 'Game system builder']];
+var ri = 0, ci = 0, del = false, rEl = document.getElementById('role');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) rEl.textContent = roles[0][0];
+else (function type() {
+  var w = roles[ri][en ? 1 : 0];
+  ci = Math.min(ci, w.length) + (del ? -1 : 1);
+  rEl.textContent = w.slice(0, ci);
+  var d = del ? 35 : 70;
+  if (!del && ci >= w.length) { del = true; d = 1500; }
+  else if (del && ci <= 0) { del = false; ri = (ri + 1) % roles.length; d = 350; }
+  setTimeout(type, d);
+})();
 </script>
 </body>
 </html>
