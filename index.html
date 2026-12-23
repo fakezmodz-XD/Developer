@@ -1,378 +1,130 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WhiTeXiterr · Android Developer</title>
-<meta name="description" content="WhiTeXiterr, Android developer building loader and tool apps for mobile games. Java, XML, C++ (NDK/JNI), written on-device with AndroidIDE.">
-<meta property="og:title" content="WhiTeXiterr · Android Developer">
-<meta property="og:description" content="Loader and tool apps for mobile games. Java, XML, C++ (NDK/JNI), built on-device.">
-<meta property="og:type" content="website">
-<script>document.documentElement.classList.add("js")</script>
+<title>GREDXITERR · Roblox Script Developer</title>
+<meta name="description" content="GREDXITERR, developer skrip Roblox (Luau) untuk game buatan sendiri di Roblox Studio.">
 <style>
-:root{--bg:#F5F7F6;--surface:#FFFFFF;--line:#DCE4E0;--text:#14201B;--muted:#5C6B64;--accent:#0E9F5C;--accent2:#2F6BFF;--on-accent:#fff;--code:#0F1713;--code-text:#D6F5E3;--glow:rgba(14,159,92,.16);--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F0D;--surface:#111A16;--line:#1F2D27;--text:#E8F3EE;--muted:#8CA399;--accent:#3DDC84;--accent2:#6C9BFF;--on-accent:#06130C;--code:#070C0A;--code-text:#CFF5DF;--glow:rgba(61,220,132,.14);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0A0F0D;--surface:#111A16;--line:#1F2D27;--text:#E8F3EE;--muted:#8CA399;--accent:#3DDC84;--accent2:#6C9BFF;--on-accent:#06130C;--code:#070C0A;--code-text:#CFF5DF;--glow:rgba(61,220,132,.14);color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;width:640px;height:640px;right:-220px;top:-220px;background:radial-gradient(circle,var(--glow),transparent 65%);animation:drift 16s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
-@keyframes drift{to{transform:translate(-120px,160px)}}
-a{color:inherit}
-.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:left;transform:scaleX(0);z-index:20}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:18px 0}
-.logo{font:600 18px var(--font-mono);text-decoration:none}
-.logo b{color:var(--accent2)}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{position:relative;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
-nav a:hover,nav a.on{color:var(--text)}
-nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--accent)}
-.hero{display:grid;gap:36px;padding:36px 0 56px;align-items:center}
-.eyebrow{font:13px var(--font-mono);color:var(--accent);margin:0 0 6px}
-h1{margin:0;font-size:clamp(40px,12.5vw,88px);line-height:1;letter-spacing:-.04em}
-h1 .x{background:linear-gradient(100deg,var(--accent2),var(--accent),var(--accent2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:-200% 0}}
-.hero{position:relative}
-.xmark{position:absolute;right:-6px;top:-24px;font:800 clamp(220px,50vw,400px)/1 system-ui,sans-serif;color:var(--accent2);opacity:.06;pointer-events:none;user-select:none;animation:floaty 10s ease-in-out infinite;z-index:-1}
-@keyframes floaty{50%{transform:translateY(-16px) rotate(2deg)}}
-.winw{padding:1.5px;border-radius:17px;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--accent));background-size:220% 220%;animation:edge 7s linear infinite;min-width:0}
-@keyframes edge{to{background-position:220% 220%}}
-.marq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marq div{display:flex;gap:36px;width:max-content;animation:scroll 30s linear infinite;font:14px var(--font-mono);color:var(--muted);white-space:nowrap}
-.marq span::before{content:"✦ ";color:var(--accent)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-@media (max-width:759px){nav{order:3;width:100%}}
-.hi{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i) * .09s)}
-.glow{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s}
-.winw{transition:transform .2s ease-out}
-.about-grid{display:grid;gap:24px;align-items:start}
-.term{background:var(--code);color:var(--code-text);border:1px solid var(--line);border-radius:16px;padding:16px;font:13px/1.9 var(--font-mono);min-height:190px;overflow-x:auto}
-.term .p{color:#3DDC84}.term .o{color:#9FB8AB}
-.btn.p{position:relative;overflow:hidden}
-.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
-@media (hover:hover){.btn.p:hover::after{transform:translateX(120%)}}
-@media (min-width:760px){.about-grid{grid-template-columns:1.2fr .8fr}}
-.role{font:clamp(16px,4vw,20px) var(--font-mono);min-height:1.6em;margin:14px 0 0}
-.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{color:var(--muted);max-width:46ch;margin:16px 0 0;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{min-height:48px;padding:0 22px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px;color:var(--text)}
-.btn.p{background:var(--accent);color:var(--on-accent);border-color:transparent}
-.btn:focus-visible,nav a:focus-visible,.logo:focus-visible,.tab:focus-visible,.dk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.win{background:var(--code);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(0,0,0,.6);min-width:0}
-.tabs{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid #ffffff14;overflow-x:auto;scrollbar-width:none}
-.tabs i{width:10px;height:10px;border-radius:50%;background:#ffffff2a;flex:0 0 auto;margin-right:4px}
-.tab{flex:0 0 auto;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#8CA399;font:12px var(--font-mono);cursor:pointer}
-.tab[aria-selected="true"]{background:#ffffff14;color:#E8F3EE}
-pre{margin:0;padding:16px;overflow-x:auto;font:13px/1.7 var(--font-mono);color:var(--code-text);min-height:250px}
-.k{color:#7FB5FF}.s{color:#F5C97A}.c{color:#6E8A7C}.t{color:#3DDC84}
-section{padding:44px 0}
-h2{margin:0 0 6px;font-size:clamp(26px,6vw,34px);letter-spacing:-.02em}
-main{counter-reset:s}
-h2::before{counter-increment:s;content:"0" counter(s) " / ";color:var(--accent);font-family:var(--font-mono);font-weight:400}
-::selection{background:var(--accent);color:var(--on-accent)}
-.sub{color:var(--muted);margin:0 0 24px;max-width:60ch}
-.about p{max-width:62ch;margin:0 0 14px;font-size:17px}
-.grp{margin:0 0 18px}
-.grp h3{margin:0 0 10px;font:13px var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:14px var(--font-mono);transition:border-color .2s,transform .2s}
-@media (hover:hover){.chips li:hover{border-color:var(--accent);transform:translateY(-2px)}}
-.grid{display:grid;gap:14px}
-.card{position:relative;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:transform .2s,border-color .2s}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
-.card h3{margin:10px 0 6px;font-size:18px}
-.card p{margin:0;color:var(--muted)}
-.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--glow);color:var(--accent);font:600 16px var(--font-mono)}
-a.card{text-decoration:none;display:block}
-@media (hover:hover){.card:hover{transform:translateY(-3px);border-color:var(--accent)}.card:hover::before{opacity:1}}
-.tag{font:12px var(--font-mono);color:var(--accent2)}
-.step .n{font:600 14px var(--font-mono);color:var(--accent)}
-.contact{text-align:center;padding:52px 20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--glow),transparent 60%),var(--surface)}
-.contact h2::before{content:""}
-.contact .sub{margin:0 auto 22px}
-.contact .cta{justify-content:center}
-footer{color:var(--muted);font-size:14px;padding:28px 0 96px;text-align:center}
-.dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:10}
-.dk{min-width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--text);font:600 14px var(--font-mono);cursor:pointer}
-.dk:hover{background:var(--glow)}
-.js .rv:not(.in){opacity:0}
-.js .rv.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}}
-@media (min-width:760px){.hero{grid-template-columns:1.1fr .9fr}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#F5F7F6;--card:#fff;--line:#DCE4E0;--text:#14201B;--muted:#5C6B64;--a:#0E9F5C;--b:#2F6BFF;--on:#fff;--glow:rgba(14,159,92,.16);--mono:ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A0F0D;--card:#111A16;--line:#1F2D27;--text:#E8F3EE;--muted:#8CA399;--a:#3DDC84;--b:#6C9BFF;--on:#06130C;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0A0F0D;--card:#111A16;--line:#1F2D27;--text:#E8F3EE;--muted:#8CA399;--a:#3DDC84;--b:#6C9BFF;--on:#06130C;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:18px 0}
+.logo{font:600 18px var(--mono)}.logo b,h1 b{color:var(--b)}
+nav{display:flex;gap:16px;color:var(--muted);font-size:14px;overflow-x:auto}
+nav a{padding:10px 0;white-space:nowrap}
+.hero,.g{display:grid;gap:14px}
+.hero{gap:32px;padding:36px 0;align-items:center}
+h1{font-size:clamp(38px,11.5vw,76px);line-height:1;letter-spacing:-.04em;margin:0}
+.ey,.tag{font:13px var(--mono);color:var(--a);margin:0}
+.lead,.sub,.card p{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.p{background:var(--a);color:var(--on);border-color:transparent}
+.code{background:#070C0A;color:#CFF5DF;border:1px solid var(--a);border-radius:16px;padding:16px;overflow-x:auto;font:13px/1.7 var(--mono);min-width:0;margin:0}
+section{padding:32px 0}
+h2{font-size:clamp(26px,6vw,34px);margin:0 0 8px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--a)}
+.card h3{margin:6px 0;font-size:18px}.card p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:14px var(--mono)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 0 96px}
+.dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.dock button{min-width:44px;height:44px;border:0;background:transparent;color:var(--text);font:600 14px var(--mono);cursor:pointer}
+@media (min-width:760px){.hero,.two{grid-template-columns:1fr 1fr}.four{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="prog" id="prog" aria-hidden="true"></div>
-<div class="wrap">
-  <header>
-    <a class="logo" href="#top" id="top">WhiTe<b>X</b>iterr</a>
-    <nav aria-label="Menu" id="nav">
-      <a href="#about" data-id="About">About</a><a href="#skills" data-id="Keahlian">Skills</a><a href="#build" data-id="Karya">What I build</a><a href="#projects" data-id="Proyek">Projects</a><a href="#contact" data-id="Kontak">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="hero">
-      <span class="xmark" aria-hidden="true">X</span>
-      <div>
-        <p class="eyebrow" data-id="Halo, saya">Hello, I’m</p>
-        <h1>WhiTe<span class="x">X</span>iterr</h1>
-        <p class="role"><span id="role"></span><span class="caret" aria-hidden="true"></span></p>
-        <p class="lead" data-id="Developer Android yang membuat aplikasi loader dan alat pendamping game mobile, semuanya ditulis langsung dari HP.">Android developer building loader and companion tool apps for mobile games, all written directly on my phone.</p>
-        <div class="cta">
-          <a class="btn p" id="wa" data-id="Hubungi saya">Contact me</a>
-          <a class="btn" href="#projects" data-id="Lihat proyek">View projects</a>
-        </div>
+<div class="wrap" id="top">
+<header>
+  <a class="logo" href="#top">GRED<b>X</b>ITERR</a>
+  <nav>
+    <a href="#tentang" data-en="About">Tentang</a><a href="#skill" data-en="Skills">Keahlian</a><a href="#karya" data-en="What I build">Yang saya buat</a><a href="#kontak" data-en="Contact">Kontak</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <p class="ey" data-en="Hello, I’m">Halo, saya</p>
+      <h1>GRED<b>X</b>ITERR</h1>
+      <p class="lead" data-en="Roblox script developer. I build game systems with Luau in Roblox Studio.">Developer skrip Roblox. Saya membuat sistem game dengan Luau di Roblox Studio.</p>
+      <div class="btns">
+        <a class="btn p" href="https://wa.me/6283134125339" target="_blank" rel="noopener" data-en="Contact me">Hubungi saya</a>
+        <a class="btn" href="#karya" data-en="View work">Lihat karya</a>
       </div>
-      <div class="winw"><div class="win">
-        <div class="tabs" role="tablist" aria-label="Code samples" id="tabs"><i></i><i></i><i></i></div>
-        <pre id="code-view" tabindex="0"></pre>
-      </div></div>
     </div>
+<pre class="code">-- Leaderboard koin
+local Players = game:GetService("Players")
 
-    <div class="marq" aria-hidden="true"><div><span>Java</span><span>XML</span><span>C++</span><span>NDK / JNI</span><span>Gradle</span><span>AndroidIDE</span><span>Floating overlay UI</span><span>Native libraries</span><span>On-device development</span><span>Java</span><span>XML</span><span>C++</span><span>NDK / JNI</span><span>Gradle</span><span>AndroidIDE</span><span>Floating overlay UI</span><span>Native libraries</span><span>On-device development</span></div></div>
+Players.PlayerAdded:Connect(function(player)
+    local stats = Instance.new("Folder")
+    stats.Name = "leaderstats"
+    stats.Parent = player
 
-    <section id="about" class="about">
-      <h2 class="rv" data-id="Tentang">About</h2>
-      <div class="about-grid"><div>
-      <p class="rv" data-id="Saya WhiTeXiterr, developer Android. Saya membangun aplikasi loader dan alat pendamping untuk game mobile, dengan Java dan XML di sisi aplikasi serta C++ lewat NDK dan JNI untuk bagian native.">I’m WhiTeXiterr, an Android developer. I build loader and companion tool apps for mobile games, using Java and XML on the app side and C++ through the NDK and JNI for the native parts.</p>
-      <p class="rv" data-id="Saya mengerjakan semuanya di HP memakai AndroidIDE, jadi saya terbiasa dengan batas perangkat kecil: build yang ringan, konfigurasi Gradle yang rapi, dan tampilan yang tetap nyaman di layar sempit.">I do all of it on my phone with AndroidIDE, so I’m used to the limits of a small device: lightweight builds, tidy Gradle configuration, and interfaces that stay comfortable on a narrow screen.</p>
-      </div><div class="term rv" id="term" role="img" aria-label="Terminal: whoami WhiTeXiterr, stack Java XML C++ NDK/JNI, workflow AndroidIDE on-device"></div></div>
-    </section>
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Parent = stats
+end)</pre>
+  </div>
 
-    <section id="skills">
-      <h2 class="rv" data-id="Keahlian">Skills</h2>
-      <p class="sub rv" data-id="Yang saya pakai sehari-hari.">What I use day to day.</p>
-      <div id="skillgrps"></div>
-    </section>
+  <section id="tentang">
+    <h2 data-en="About">Tentang</h2>
+    <p data-en="I write Roblox scripts for game creators: gameplay mechanics, interfaces, and data saving. Each script is kept tidy so it is easy to change later.">Saya menulis skrip Roblox untuk pembuat game: mekanik permainan, tampilan antarmuka, dan penyimpanan data. Setiap skrip dibuat rapi agar mudah diubah nanti.</p>
+  </section>
 
-    <section id="build">
-      <h2 class="rv" data-id="Yang saya buat">What I build</h2>
-      <p class="sub rv" data-id="Jenis pekerjaan yang paling sering saya kerjakan.">The kind of work I do most often.</p>
-      <div class="grid g4" id="focus"></div>
-    </section>
+  <section id="skill">
+    <h2 data-en="Skills">Keahlian</h2>
+    <ul class="chips"><li>Luau</li><li>Roblox Studio</li><li>RemoteEvent</li><li>DataStore</li><li>GUI</li><li>TweenService</li></ul>
+  </section>
 
-    <section id="way">
-      <h2 class="rv" data-id="Cara kerja">How I work</h2>
-      <p class="sub rv" data-id="Alur sederhana dari ide sampai aplikasi jalan.">A simple path from idea to a running app.</p>
-      <div class="grid g4" id="steps"></div>
-    </section>
+  <section id="karya">
+    <h2 data-en="What I build">Yang saya buat</h2>
+    <div class="g four">
+      <div class="card"><p class="tag">01</p><h3 data-en="Game systems">Sistem game</h3><p data-en="Coins, shops, quests, and leaderboards.">Koin, toko, misi, dan leaderboard.</p></div>
+      <div class="card"><p class="tag">02</p><h3 data-en="Game UI">UI game</h3><p data-en="Menus and buttons that fit phone screens.">Menu dan tombol yang pas di layar HP.</p></div>
+      <div class="card"><p class="tag">03</p><h3 data-en="Data saving">Simpan data</h3><p data-en="Player progress stored with DataStore.">Progres pemain disimpan dengan DataStore.</p></div>
+      <div class="card"><p class="tag">04</p><h3 data-en="Bug fixing">Perbaikan bug</h3><p data-en="Tracing script errors in your own game.">Menelusuri error skrip di game milikmu.</p></div>
+    </div>
+  </section>
 
-    <section id="projects">
-      <h2 class="rv" data-id="Proyek">Projects</h2>
-      <p class="sub rv" data-id="Tempat melihat hasil kerja saya.">Where you can see my work.</p>
-      <div class="grid g2" id="projlist"></div>
-    </section>
-
-    <section id="contact">
-      <div class="contact rv">
-        <h2 data-id="Ayo ngobrol">Let’s talk</h2>
-        <p class="sub" data-id="Punya ide aplikasi atau mau tanya soal Android? Kirim pesan, saya balas lewat WhatsApp.">Got an app idea or a question about Android? Send a message and I’ll reply on WhatsApp.</p>
-        <div class="cta">
-          <a class="btn p" id="wa2" target="_blank" rel="noopener" data-id="Chat WhatsApp">Chat on WhatsApp</a>
-          <a class="btn" id="gh" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer data-id="© 2026 WhiTeXiterr · Dibuat dari HP dengan AndroidIDE">© 2026 WhiTeXiterr · Built on a phone with AndroidIDE</footer>
+  <section id="kontak">
+    <h2 data-en="Let’s talk">Ayo ngobrol</h2>
+    <p class="sub" data-en="Need a script for your Roblox game? Send a message on WhatsApp.">Butuh skrip untuk game Roblox-mu? Kirim pesan lewat WhatsApp.</p>
+    <div class="g two">
+      <a class="card" href="https://wa.me/6283134125339" target="_blank" rel="noopener"><p class="tag">WhatsApp</p><h3>+62 831-3412-5339</h3></a>
+      <a class="card" href="https://github.com/fakezmodz-xd" target="_blank" rel="noopener"><p class="tag">Code</p><h3>GitHub</h3></a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 GREDXITERR</footer>
 </div>
-
 <div class="dock">
-  <button class="dk" id="lang" type="button" aria-label="Switch language">ID</button>
-  <button class="dk" id="theme" type="button" aria-label="Toggle theme">☾</button>
-  <button class="dk" id="up" type="button" aria-label="Back to top">↑</button>
+  <button id="lang" type="button" aria-label="Ganti bahasa">EN</button>
+  <button id="theme" type="button" aria-label="Ganti tema">◐</button>
+  <button type="button" aria-label="Ke atas" onclick="scrollTo(0,0)">↑</button>
 </div>
-
 <script>
-(function () {
-  /* Edit the content here. Each text is [English, Indonesian]. */
-  var ME = {
-    roles: [['Android developer', 'Developer Android'], ['Java · XML · C++ (NDK/JNI)', 'Java · XML · C++ (NDK/JNI)'], ['Builder of mobile game tools', 'Pembuat alat game mobile'], ['Coding right on my phone', 'Ngoding langsung di HP']],
-    wa: 'https://wa.me/6283134125339',
-    github: 'https://github.com/fakezmodz-xd',
-    skills: [
-      [['Languages', 'Bahasa'], ['Java', 'XML', 'C++']],
-      [['Android', 'Android'], ['NDK / JNI', 'Floating overlay UI', 'Gradle configuration', 'Native library integration']],
-      [['Workflow', 'Alur kerja'], ['AndroidIDE', 'On-device development']]
-    ],
-    build: [
-      ['▣', ['Loader apps', 'Aplikasi loader'], ['Apps that start and manage a companion tool alongside a mobile game.', 'Aplikasi yang menjalankan dan mengelola alat pendamping untuk game mobile.']],
-      ['◫', ['Floating overlay UI', 'UI overlay melayang'], ['Light panels and menus that float above other apps and stay easy to move.', 'Panel dan menu ringan yang melayang di atas aplikasi lain dan mudah digeser.']],
-      ['{ }', ['Native integration', 'Integrasi native'], ['Connecting C++ libraries to the app through the NDK and JNI.', 'Menghubungkan library C++ ke aplikasi lewat NDK dan JNI.']],
-      ['⚙', ['Gradle setup', 'Setup Gradle'], ['Build configuration that stays stable on devices with limited resources.', 'Konfigurasi build yang stabil di perangkat dengan sumber daya terbatas.']]
-    ],
-    steps: [
-      ['01', ['Start small', 'Mulai kecil'], ['Get one screen or one feature working before adding the next.', 'Buat satu layar atau fitur jalan dulu sebelum menambah yang lain.']],
-      ['02', ['Build on-device', 'Build di perangkat'], ['Write and compile with AndroidIDE, straight on the phone.', 'Tulis dan kompilasi dengan AndroidIDE, langsung di HP.']],
-      ['03', ['Go native when needed', 'Native bila perlu'], ['Move heavy or low-level parts to C++ and call them through JNI.', 'Pindahkan bagian berat atau tingkat rendah ke C++ dan panggil lewat JNI.']],
-      ['04', ['Keep builds clean', 'Jaga build tetap rapi'], ['Tidy Gradle files and a UI that fits small screens.', 'File Gradle yang rapi dan UI yang pas di layar kecil.']]
-    ],
-    projects: [
-      ['WhiTeXiterr service page', ['A service landing page with plans, FAQ, and a chat assistant. Orders go through WhatsApp.', 'Halaman layanan dengan paket, FAQ, dan asisten chat. Pemesanan lewat WhatsApp.'], 'https://fakezmodz-xd.github.io/WhiTeXiterrr/', 'Web'],
-      ['GitHub', ['More of my work and experiments live on my GitHub profile.', 'Karya dan percobaan saya yang lain ada di profil GitHub saya.'], 'https://github.com/fakezmodz-xd', 'Code']
-    ]
-  };
-  var CODE = {
-    'Overlay.java': '<span class="c">// a floating panel above other apps</span>\n<span class="t">WindowManager</span> wm = (<span class="t">WindowManager</span>)\n    getSystemService(WINDOW_SERVICE);\n\n<span class="t">WindowManager.LayoutParams</span> lp =\n  <span class="k">new</span> <span class="t">WindowManager.LayoutParams</span>(\n    WRAP_CONTENT, WRAP_CONTENT,\n    TYPE_APPLICATION_OVERLAY,\n    FLAG_NOT_FOCUSABLE,\n    PixelFormat.TRANSLUCENT);\n\nwm.addView(panel, lp);',
-    'Native.java': '<span class="c">// Java side of a JNI call</span>\n<span class="k">public class</span> <span class="t">Native</span> {\n  <span class="k">static</span> {\n    System.loadLibrary(<span class="s">"native-lib"</span>);\n  }\n  <span class="k">public static native</span> <span class="t">String</span> hello();\n}\n\n<span class="c">// native-lib.cpp</span>\n<span class="k">extern</span> <span class="s">"C"</span> JNIEXPORT jstring JNICALL\nJava_com_example_Native_hello(JNIEnv* env, jclass) {\n  <span class="k">return</span> env-&gt;NewStringUTF(<span class="s">"Hello from C++"</span>);\n}',
-    'build.gradle': '<span class="c">// native build wired into Gradle</span>\nandroid {\n  defaultConfig {\n    ndk { abiFilters <span class="s">"arm64-v8a"</span> }\n  }\n  externalNativeBuild {\n    cmake { path <span class="s">"CMakeLists.txt"</span> }\n  }\n}'
-  };
-  var $ = function (id) { return document.getElementById(id); };
-  var Q = function (s) { return document.querySelectorAll(s); };
-  var root = document.documentElement;
-  function el(tag, cls, pair) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (pair) { e.textContent = pair[0]; e.dataset.id = pair[1]; }
-    return e;
-  }
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
-
-  $('wa').href = ME.wa; $('wa').target = '_blank'; $('wa').rel = 'noopener';
-  $('wa2').href = ME.wa; $('gh').href = ME.github;
-
-  ME.skills.forEach(function (g) {
-    var d = el('div', 'grp rv'), ul = el('ul', 'chips');
-    d.appendChild(el('h3', '', g[0]));
-    g[1].forEach(function (s) { ul.appendChild(el('li', '', null)); ul.lastChild.textContent = s; });
-    d.appendChild(ul); $('skillgrps').appendChild(d);
+var root = document.documentElement, en = false;
+document.getElementById('lang').onclick = function () {
+  en = !en;
+  root.lang = en ? 'en' : 'id';
+  this.textContent = en ? 'ID' : 'EN';
+  document.querySelectorAll('[data-en]').forEach(function (n) {
+    if (!n.dataset.id) n.dataset.id = n.textContent;
+    n.textContent = en ? n.dataset.en : n.dataset.id;
   });
-  ME.build.forEach(function (b) {
-    var c = el('div', 'card rv'); c.appendChild(el('div', 'ico')); c.firstChild.textContent = b[0];
-    c.appendChild(el('h3', '', b[1])); c.appendChild(el('p', '', b[2])); $('focus').appendChild(c);
-  });
-  ME.steps.forEach(function (b) {
-    var c = el('div', 'card step rv'); c.appendChild(el('span', 'n')); c.firstChild.textContent = b[0];
-    c.appendChild(el('h3', '', b[1])); c.appendChild(el('p', '', b[2])); $('steps').appendChild(c);
-  });
-  ME.projects.forEach(function (p) {
-    var a = el('a', 'card rv'); a.href = p[2]; a.target = '_blank'; a.rel = 'noopener';
-    a.appendChild(el('span', 'tag')); a.firstChild.textContent = p[3];
-    a.appendChild(el('h3')); a.lastChild.textContent = p[0]; a.appendChild(el('p', '', p[1])); $('projlist').appendChild(a);
-  });
-
-  /* Code tabs */
-  Object.keys(CODE).forEach(function (name, i) {
-    var b = el('button', 'tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = name;
-    b.setAttribute('aria-selected', String(i === 0));
-    b.addEventListener('click', function () {
-      Q('.tab').forEach(function (t) { t.setAttribute('aria-selected', String(t === b)); });
-      $('code-view').innerHTML = CODE[name];
-    });
-    $('tabs').appendChild(b);
-  });
-  $('code-view').innerHTML = CODE['Overlay.java'];
-
-  /* Language */
-  var lang = store('hhh-lang') === 'id' ? 'id' : 'en';
-  function setLang(l) {
-    lang = l; root.lang = l;
-    Q('[data-id]').forEach(function (n) {
-      if (n.dataset.en === undefined) n.dataset.en = n.textContent;
-      n.textContent = l === 'id' ? n.dataset.id : n.dataset.en;
-    });
-    $('lang').textContent = l === 'id' ? 'EN' : 'ID';
-    store('hhh-lang', l);
-  }
-  $('lang').addEventListener('click', function () { setLang(lang === 'en' ? 'id' : 'en'); });
-
-  /* Theme */
-  function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
-  function icon() { $('theme').textContent = isDark() ? '☀' : '☾'; }
-  var st = store('hhh-theme'); if (st === 'dark' || st === 'light') root.setAttribute('data-theme', st);
-  $('theme').addEventListener('click', function () { var n = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', n); store('hhh-theme', n); icon(); });
-  icon();
-
-  $('up').addEventListener('click', function () { scrollTo({ top: 0 }); });
-
-  /* Typing roles */
-  var r = $('role'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) r.textContent = ME.roles[0][0];
-  else {
-    var ri = 0, ci = 0, del = false;
-    (function type() {
-      var w = ME.roles[ri][lang === 'id' ? 1 : 0];
-      ci = Math.min(ci, w.length) + (del ? -1 : 1);
-      r.textContent = w.slice(0, ci);
-      var d = del ? 35 : 70;
-      if (!del && ci >= w.length) { del = true; d = 1600; }
-      else if (del && ci <= 0) { del = false; ri = (ri + 1) % ME.roles.length; d = 350; }
-      setTimeout(type, d);
-    })();
-  }
-
-  /* Card glow */
-  Q('.card').forEach(function (c) {
-    c.addEventListener('pointermove', function (e) {
-      var b = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - b.left) + 'px'); c.style.setProperty('--my', (e.clientY - b.top) + 'px');
-    });
-  });
-
-  /* Reveal, scrollspy, progress */
-  var items = Q('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    items.forEach(function (n) {
-      n.style.setProperty('--d', (Array.prototype.indexOf.call(n.parentNode.children, n) % 4) * 0.08 + 's');
-      io.observe(n);
-    });
-    var links = {};
-    Q('#nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); }); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(links).forEach(function (k) { var s = $(k); if (s) spy.observe(s); });
-  } else items.forEach(function (n) { n.classList.add('in'); });
-  function prog() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    $('prog').style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
-  }
-  addEventListener('scroll', prog, { passive: true }); prog();
-
-  /* Hero load-in */
-  Q('.hero > div:not(.winw) > *').forEach(function (n, i) { n.style.setProperty('--i', i); n.classList.add('hi'); });
-
-  /* Terminal card */
-  var T = [['$ whoami', 1], ['WhiTeXiterr', 0], ['$ stack', 1], ['Java · XML · C++ · NDK/JNI', 0], ['$ workflow', 1], ['AndroidIDE · on-device', 0]];
-  function runTerm() {
-    var t = $('term'), li = 0;
-    (function line() {
-      if (li >= T.length) { var c = el('div', 'p'); c.innerHTML = '$ <span class="caret"></span>'; t.appendChild(c); return; }
-      var d = el('div', T[li][1] ? 'p' : 'o'), s = T[li][0], k = 0;
-      t.appendChild(d);
-      if (!T[li][1] || still) { d.textContent = s; li++; setTimeout(line, still ? 0 : 250); return; }
-      (function ty() { d.textContent = s.slice(0, ++k); if (k < s.length) setTimeout(ty, 55); else { li++; setTimeout(line, 250); } })();
-    })();
-  }
-  if ('IntersectionObserver' in window) {
-    var to = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { to.disconnect(); runTerm(); } }, { threshold: 0.4 });
-    to.observe($('term'));
-  } else runTerm();
-
-  /* Cursor glow and window tilt (devices with a mouse) */
-  if (matchMedia('(hover: hover)').matches && !still) {
-    var g = el('div', 'glow'); document.body.appendChild(g);
-    addEventListener('pointermove', function (e) { g.style.opacity = 1; g.style.transform = 'translate(' + (e.clientX - 210) + 'px,' + (e.clientY - 210) + 'px)'; }, { passive: true });
-    var w = document.querySelector('.winw');
-    w.addEventListener('pointermove', function (e) {
-      var b = w.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      w.style.transform = 'perspective(800px) rotateY(' + x * 6 + 'deg) rotateX(' + (-y * 6) + 'deg)';
-    });
-    w.addEventListener('pointerleave', function () { w.style.transform = ''; });
-  }
-
-  setLang(lang);
-})();
+};
+document.getElementById('theme').onclick = function () {
+  var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+};
 </script>
 </body>
 </html>
